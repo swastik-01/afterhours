@@ -1,0 +1,88 @@
+@import "tailwindcss";
+
+:root {
+  --asphalt: #09090b;
+  --bunker: #131317;
+  --steel: #1c1c22;
+  --hairline: #282830;
+  --chalk: #f4f4ef;
+  --concrete-dim: #8e8e98;
+  --acid: #d9ff00;
+  --vermilion: #ff3b00;
+}
+
+@theme inline {
+  --color-asphalt: var(--asphalt);
+  --color-bunker: var(--bunker);
+  --color-steel: var(--steel);
+  --color-hairline: var(--hairline);
+  --color-chalk: var(--chalk);
+  --color-concrete-dim: var(--concrete-dim);
+  --color-acid: var(--acid);
+  --color-vermilion: var(--vermilion);
+  --font-display: var(--font-syne), system-ui, sans-serif;
+  --font-sans: var(--font-space-grotesk), system-ui, sans-serif;
+  --font-mono: var(--font-space-mono), ui-monospace, monospace;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+html {
+  background-color: var(--asphalt);
+  color: var(--chalk);
+  scroll-behavior: smooth;
+}
+
+body {
+  background-color: var(--asphalt);
+  color: var(--chalk);
+  font-family: var(--font-sans);
+  overflow-x: hidden;
+}
+
+::selection {
+  background: var(--acid);
+  color: var(--asphalt);
+}
+
+:focus-visible {
+  outline: 2px solid var(--acid);
+  outline-offset: 2px;
+}
+
+.signal-grid {
+  background-image:
+    linear-gradient(to right, rgba(244, 244, 239, 0.045) 1px, transparent 1px),
+    linear-gradient(to bottom, rgba(244, 244, 239, 0.045) 1px, transparent 1px);
+  background-size: 64px 64px;
+}
+
+.scanlines {
+  background-image: repeating-linear-gradient(
+    to bottom,
+    rgba(255, 255, 255, 0.03) 0px,
+    rgba(255, 255, 255, 0.03) 1px,
+    transparent 1px,
+    transparent 3px
+  );
+}
+
+.tabular-nums {
+  font-variant-numeric: tabular-nums;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
+}
